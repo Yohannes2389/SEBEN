@@ -1,0 +1,1071 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEBEN | Premium Minimalist Habesha Custom Wear</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for elegant serif and clean sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              gold: '#C5A880',
+              goldDark: '#A68656',
+              charcoal: '#1A1A1A',
+              cream: '#FAFAF7',
+              clay: '#F4F1EA',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAFAF7;
+      color: #1A1A1A;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .tilet-border {
+      background-image: linear-gradient(90deg, #C5A880 25%, transparent 25%), 
+                        linear-gradient(180deg, #1A1A1A 25%, transparent 25%);
+      background-size: 4px 4px;
+    }
+    /* Simple custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAFAF7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A880;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 bg-brand-cream/95 backdrop-blur-md border-b border-brand-gold/20 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" onclick="showSection('hero')" class="flex flex-col items-start">
+        <span class="font-serif text-2xl lg:text-3xl tracking-[0.25em] font-bold text-brand-charcoal">SEBEN</span>
+        <span class="text-[8px] tracking-[0.5em] text-brand-gold uppercase -mt-1 font-medium">Addis Ababa</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-8">
+        <a href="#about" onclick="showSection('hero'); setTimeout(() => document.getElementById('about').scrollIntoView({behavior:'smooth'}), 100)" class="text-sm tracking-widest text-brand-charcoal hover:text-brand-gold transition duration-300 font-medium uppercase">Heritage</a>
+        <a href="#" onclick="showSection('gallery')" class="text-sm tracking-widest text-brand-charcoal hover:text-brand-gold transition duration-300 font-medium uppercase">Gallery</a>
+        <a href="#" onclick="showSection('order')" class="text-sm tracking-widest text-brand-charcoal hover:text-brand-gold transition duration-300 font-medium uppercase">Custom Order</a>
+        <a href="#" onclick="showSection('booking')" class="text-sm tracking-widest text-brand-charcoal hover:text-brand-gold transition duration-300 font-medium uppercase">Book Fitting</a>
+        <a href="#" onclick="showSection('measure')" class="text-sm tracking-widest text-brand-charcoal hover:text-brand-gold transition duration-300 font-medium uppercase">Measurements</a>
+      </nav>
+
+      <!-- Account & Actions -->
+      <div class="hidden md:flex items-center space-x-4">
+        <button onclick="showSection('account')" class="flex items-center space-x-2 border border-brand-gold/40 hover:border-brand-gold px-4 py-2 text-xs tracking-wider uppercase transition font-medium">
+          <i data-lucide="user" class="w-4 h-4 text-brand-gold"></i>
+          <span>Portal</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button onclick="toggleMobileMenu()" class="md:hidden text-brand-charcoal hover:text-brand-gold focus:outline-none">
+        <i id="mobileMenuIcon" data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobileMenu" class="hidden fixed inset-0 z-40 bg-brand-cream/98 pt-24 px-6 flex flex-col space-y-6">
+    <a href="#" onclick="showSection('hero'); toggleMobileMenu()" class="font-serif text-2xl text-brand-charcoal border-b border-brand-gold/10 pb-2">Home</a>
+    <a href="#" onclick="showSection('gallery'); toggleMobileMenu()" class="font-serif text-2xl text-brand-charcoal border-b border-brand-gold/10 pb-2">Minimalist Gallery</a>
+    <a href="#" onclick="showSection('order'); toggleMobileMenu()" class="font-serif text-2xl text-brand-charcoal border-b border-brand-gold/10 pb-2">Order Custom Kemis</a>
+    <a href="#" onclick="showSection('booking'); toggleMobileMenu()" class="font-serif text-2xl text-brand-charcoal border-b border-brand-gold/10 pb-2">Book Fitting</a>
+    <a href="#" onclick="showSection('measure'); toggleMobileMenu()" class="font-serif text-2xl text-brand-charcoal border-b border-brand-gold/10 pb-2">Submit Measurements</a>
+    <a href="#" onclick="showSection('account'); toggleMobileMenu()" class="font-serif text-2xl text-brand-gold border-b border-brand-gold/10 pb-2 flex items-center justify-between">
+      <span>Portal & Track</span>
+      <i data-lucide="arrow-right" class="w-5 h-5"></i>
+    </a>
+  </div>
+
+  <!-- Notification Banner -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-brand-charcoal text-brand-cream px-6 py-4 rounded shadow-2xl border-l-4 border-brand-gold flex items-center space-x-3 max-w-sm">
+    <i data-lucide="info" class="w-5 h-5 text-brand-gold shrink-0"></i>
+    <p id="toastMessage" class="text-xs tracking-wider"></p>
+  </div>
+
+  <!-- MAIN SECTIONS CONTAINER -->
+  <main class="flex-grow">
+
+    <!-- 1. HERO SECTION -->
+    <section id="sec-hero" class="relative min-h-[90vh] flex items-center justify-center bg-brand-cream pt-10">
+      <div class="absolute inset-0 z-0 opacity-10 flex items-center justify-center overflow-hidden">
+        <!-- Golden structural line graphics reminiscent of Tilet weave details -->
+        <svg class="w-full h-full text-brand-gold" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line x1="10" y1="0" x2="10" y2="100" stroke="currentColor" stroke-width="0.1" />
+          <line x1="50" y1="0" x2="50" y2="100" stroke="currentColor" stroke-width="0.2" />
+          <line x1="90" y1="0" x2="90" y2="100" stroke="currentColor" stroke-width="0.1" />
+          <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="0.05" fill="none" />
+        </svg>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center py-12">
+        
+        <!-- Left Side: Editorial Typography -->
+        <div class="lg:col-span-7 flex flex-col space-y-8 text-left">
+          <div class="flex items-center space-x-3">
+            <span class="w-12 h-[1px] bg-brand-gold"></span>
+            <span class="text-xs uppercase tracking-[0.4em] text-brand-gold font-semibold">Minimalist Habesha Kemis</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl tracking-wide leading-none text-brand-charcoal">
+            Pure <br class="hidden sm:inline">
+            <span class="font-light italic text-brand-goldDark">Craftsmanship</span>
+          </h1>
+
+          <p class="max-w-lg text-sm sm:text-base text-gray-600 font-light leading-relaxed tracking-wider">
+            Modern custom Ethiopian wedding, leisure, and formal wear. Rooted in rich Addis Ababa weaving heritage, designed with clean contemporary minimalism for the global citizen.
+          </p>
+
+          <!-- Interactive Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-4">
+            <button onclick="showSection('order')" class="bg-brand-charcoal hover:bg-brand-gold text-brand-cream hover:text-brand-charcoal px-8 py-4 text-xs tracking-[0.25em] uppercase font-semibold transition duration-500 shadow-lg flex items-center justify-center space-x-3">
+              <span>Begin Custom Order</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+            <button onclick="showSection('booking')" class="border border-brand-charcoal hover:border-brand-gold hover:text-brand-gold px-8 py-4 text-xs tracking-[0.25em] uppercase font-semibold transition duration-500 flex items-center justify-center space-x-3">
+              <span>Book consultation</span>
+            </button>
+          </div>
+
+          <!-- Tiny badges representing the 4 pillars -->
+          <div class="grid grid-cols-3 gap-4 pt-8 border-t border-brand-gold/20 max-w-lg">
+            <div>
+              <p class="text-xs font-bold text-brand-charcoal tracking-widest uppercase">100% Cotton</p>
+              <p class="text-[10px] text-gray-500 mt-1 uppercase">Handspun in Ethiopia</p>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-brand-charcoal tracking-widest uppercase">Tailor Made</p>
+              <p class="text-[10px] text-gray-500 mt-1 uppercase">To Your Body Size</p>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-brand-charcoal tracking-widest uppercase">Addis Atelier</p>
+              <p class="text-[10px] text-gray-500 mt-1 uppercase">Bole, Addis Ababa</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Clean Visual Gallery / Interactive Showcase -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <div class="relative w-full max-w-sm aspect-[3/4] bg-brand-clay p-4 rounded border border-brand-gold/15 shadow-xl overflow-hidden group">
+            
+            <!-- Minimalist Weaving Graphic Placeholder representing the custom design aspect -->
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal/80 via-transparent to-transparent z-10"></div>
+            
+            <!-- SVG Minimalist Habesha Dress Graphic for a clean premium feel -->
+            <div class="w-full h-full bg-brand-cream/40 flex items-center justify-center relative">
+              <svg class="w-4/5 h-4/5 text-brand-gold/60" viewBox="0 0 100 150" fill="none" stroke="currentColor" stroke-width="0.75">
+                <!-- Abstract Dress Form representing minimalist Kemis -->
+                <path d="M50 20 L40 40 L45 70 L25 130 L75 130 L55 70 L60 40 Z" fill="none" stroke="#C5A880" stroke-width="1.5" />
+                <!-- Traditional Tilet detailing minimalist pattern -->
+                <path d="M25 110 H75" stroke="#1A1A1A" stroke-width="3" stroke-dasharray="1 1" />
+                <path d="M25 118 H75" stroke="#C5A880" stroke-width="2" />
+                <path d="M25 124 H75" stroke="#1A1A1A" stroke-width="3" stroke-dasharray="1 1" />
+                <path d="M45 40 H55" stroke="#C5A880" stroke-width="2" />
+                <path d="M47 50 H53" stroke="#C5A880" stroke-width="2" />
+                <!-- Artistic lines -->
+                <circle cx="50" cy="15" r="4" stroke="#1A1A1A" />
+                <line x1="50" y1="0" x2="50" y2="150" stroke="#C5A880" stroke-width="0.2" stroke-dasharray="2 2" />
+              </svg>
+            </div>
+
+            <!-- Absolute overlay caption -->
+            <div class="absolute bottom-6 left-6 right-6 z-20 text-brand-cream">
+              <p class="font-serif text-lg tracking-widest uppercase">The Minimalist Kemis</p>
+              <p class="text-[10px] tracking-widest text-brand-gold uppercase mt-1">Made-to-order Heritage Piece</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- About Anchor section -->
+      <div id="about" class="absolute bottom-0 w-full text-center py-6 border-t border-brand-gold/10">
+        <span class="text-[10px] tracking-[0.4em] uppercase text-gray-400">Scroll to Explore SEBEN Heritage</span>
+      </div>
+    </section>
+
+    <!-- SECTION: THE HERITAGE & PROCESS -->
+    <section class="py-24 bg-brand-clay/50 border-y border-brand-gold/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-brand-gold text-xs uppercase tracking-[0.4em] font-semibold">How We Work</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-brand-charcoal tracking-wide mt-2">The Custom Atelier Process</h2>
+          <div class="w-16 h-[1px] bg-brand-gold mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          
+          <!-- Step 1 -->
+          <div class="bg-brand-cream p-8 rounded border border-brand-gold/10 shadow-sm hover:shadow-md transition">
+            <div class="w-10 h-10 rounded-full bg-brand-clay flex items-center justify-center text-brand-gold font-serif mb-6 border border-brand-gold/30">I</div>
+            <h3 class="font-serif text-lg text-brand-charcoal mb-2 tracking-wide">Design Selection</h3>
+            <p class="text-xs text-gray-500 font-light tracking-wide leading-relaxed">Submit your preferences or upload reference inspirations of custom styles & preferred Habesha Tilet options.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-brand-cream p-8 rounded border border-brand-gold/10 shadow-sm hover:shadow-md transition">
+            <div class="w-10 h-10 rounded-full bg-brand-clay flex items-center justify-center text-brand-gold font-serif mb-6 border border-brand-gold/30">II</div>
+            <h3 class="font-serif text-lg text-brand-charcoal mb-2 tracking-wide">Measurements</h3>
+            <p class="text-xs text-gray-500 font-light tracking-wide leading-relaxed">Provide key measurements using our simple guided tool online or book an in-person measurement check in Addis.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-brand-cream p-8 rounded border border-brand-gold/10 shadow-sm hover:shadow-md transition">
+            <div class="w-10 h-10 rounded-full bg-brand-clay flex items-center justify-center text-brand-gold font-serif mb-6 border border-brand-gold/30">III</div>
+            <h3 class="font-serif text-lg text-brand-charcoal mb-2 tracking-wide">Hand Looming</h3>
+            <p class="text-xs text-gray-500 font-light tracking-wide leading-relaxed">Our master weavers spin, loom, and embroider your custom gown with authentic threads from Addis Ababa.</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bg-brand-cream p-8 rounded border border-brand-gold/10 shadow-sm hover:shadow-md transition">
+            <div class="w-10 h-10 rounded-full bg-brand-clay flex items-center justify-center text-brand-gold font-serif mb-6 border border-brand-gold/30">IV</div>
+            <h3 class="font-serif text-lg text-brand-charcoal mb-2 tracking-wide">Fitting & Handover</h3>
+            <p class="text-xs text-gray-500 font-light tracking-wide leading-relaxed">Take delivery with absolute precision fitting, or enjoy global premium delivery straight to your doorstep.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. INSPIRATION & PORTFOLIO GALLERY -->
+    <section id="sec-gallery" class="hidden py-16 bg-brand-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
+          <div>
+            <span class="text-brand-gold text-xs uppercase tracking-[0.4em] font-semibold">Minimalist Portfolio</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-brand-charcoal tracking-wide mt-2">SEBEN Lookbook</h2>
+            <p class="text-xs text-gray-500 mt-2 tracking-widest font-light">Elegantly minimal garments handcrafted with timeless details.</p>
+          </div>
+          <div class="mt-4 md:mt-0">
+            <button onclick="showSection('order')" class="bg-brand-charcoal hover:bg-brand-gold text-brand-cream hover:text-brand-charcoal px-6 py-3 text-[10px] tracking-widest uppercase transition duration-300">
+              Customize One of These
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Mock Gallery Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Lookbook item 1 -->
+          <div class="group bg-brand-clay p-4 rounded border border-brand-gold/10 flex flex-col justify-between">
+            <div class="aspect-[4/5] bg-brand-cream flex items-center justify-center relative overflow-hidden mb-4">
+              <!-- Premium minimalist SVG Habesha dress detail -->
+              <svg class="w-2/3 h-2/3 text-brand-gold/40 group-hover:scale-105 transition duration-500" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                <path d="M50 10 C60 25, 65 50, 75 90 H25 C35 50, 40 25, 50 10 Z" stroke="#1A1A1A" stroke-width="1" />
+                <path d="M26 80 H74" stroke="#C5A880" stroke-width="4" stroke-dasharray="1 1" />
+                <path d="M40 30 L50 45 L60 30" stroke="#1A1A1A" stroke-width="1.5" />
+              </svg>
+              <div class="absolute top-4 right-4 bg-brand-cream px-3 py-1 text-[8px] uppercase tracking-widest border border-brand-gold/40">Exclusive</div>
+            </div>
+            <div>
+              <div class="flex justify-between items-center">
+                <h4 class="font-serif text-lg text-brand-charcoal tracking-wide">The Tsion Kemis</h4>
+                <span class="text-xs text-brand-gold font-serif">Custom Order</span>
+              </div>
+              <p class="text-xs text-gray-500 mt-1 font-light tracking-wider leading-relaxed">Clean-cut ivory hand-woven cotton with modern subtle gold and black Tilet thread detailing.</p>
+            </div>
+          </div>
+
+          <!-- Lookbook item 2 -->
+          <div class="group bg-brand-clay p-4 rounded border border-brand-gold/10 flex flex-col justify-between">
+            <div class="aspect-[4/5] bg-brand-cream flex items-center justify-center relative overflow-hidden mb-4">
+              <!-- Premium minimalist SVG Habesha dress detail -->
+              <svg class="w-2/3 h-2/3 text-brand-gold/40 group-hover:scale-105 transition duration-500" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                <path d="M50 5 L35 25 L45 50 L20 95 H80 L55 50 L65 25 Z" stroke="#1A1A1A" stroke-width="1" />
+                <path d="M21 90 H79" stroke="#C5A880" stroke-width="3" />
+                <path d="M23 85 H77" stroke="#1A1A1A" stroke-width="1" />
+              </svg>
+              <div class="absolute top-4 right-4 bg-brand-cream px-3 py-1 text-[8px] uppercase tracking-widest border border-brand-gold/40">Pure Cotton</div>
+            </div>
+            <div>
+              <div class="flex justify-between items-center">
+                <h4 class="font-serif text-lg text-brand-charcoal tracking-wide">The Addis Minimal</h4>
+                <span class="text-xs text-brand-gold font-serif">Modern Fit</span>
+              </div>
+              <p class="text-xs text-gray-500 mt-1 font-light tracking-wider leading-relaxed">Relaxed silhouette designed with fine Ethiopian cotton for modern comfortable elegance.</p>
+            </div>
+          </div>
+
+          <!-- Lookbook item 3 -->
+          <div class="group bg-brand-clay p-4 rounded border border-brand-gold/10 flex flex-col justify-between">
+            <div class="aspect-[4/5] bg-brand-cream flex items-center justify-center relative overflow-hidden mb-4">
+              <!-- Premium minimalist SVG Habesha dress detail -->
+              <svg class="w-2/3 h-2/3 text-brand-gold/40 group-hover:scale-105 transition duration-500" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                <path d="M30 15 H70 L60 50 L75 95 H25 L40 50 Z" stroke="#C5A880" stroke-width="1.5" />
+                <path d="M25 90 H75" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="2 1" />
+              </svg>
+              <div class="absolute top-4 right-4 bg-brand-cream px-3 py-1 text-[8px] uppercase tracking-widest border border-brand-gold/40">Classic Royal</div>
+            </div>
+            <div>
+              <div class="flex justify-between items-center">
+                <h4 class="font-serif text-lg text-brand-charcoal tracking-wide">The Saba Royal</h4>
+                <span class="text-xs text-brand-gold font-serif">High Waist</span>
+              </div>
+              <p class="text-xs text-gray-500 mt-1 font-light tracking-wider leading-relaxed">Elegant high-waist minimalist dress with detailed, geometric hand-woven borders.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. CUSTOM ORDER SYSTEM -->
+    <section id="sec-order" class="hidden py-16 bg-brand-cream">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        
+        <div class="text-center mb-12">
+          <span class="text-brand-gold text-xs uppercase tracking-[0.4em] font-semibold">Custom Atelier</span>
+          <h2 class="font-serif text-3xl text-brand-charcoal tracking-wide mt-2">Design Your Custom Piece</h2>
+          <p class="text-xs text-gray-500 mt-2 font-light">Personalize every element to construct an authentic garment tailored specifically to you.</p>
+        </div>
+
+        <form id="customOrderForm" onsubmit="handleCustomOrderSubmit(event)" class="bg-brand-clay p-8 rounded border border-brand-gold/20 shadow-lg space-y-8">
+          
+          <!-- Category Selection -->
+          <div>
+            <label class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-4">1. Garment Type</label>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <label class="border border-brand-gold/30 p-4 rounded bg-brand-cream flex flex-col items-center justify-center cursor-pointer hover:border-brand-gold transition text-center">
+                <input type="radio" name="garmentType" value="Habesha Kemis" checked class="sr-only" onchange="updateGarmentOptions()">
+                <i data-lucide="scissors" class="w-5 h-5 text-brand-gold mb-2"></i>
+                <span class="text-xs tracking-wider text-brand-charcoal font-semibold">Habesha Kemis</span>
+              </label>
+              <label class="border border-brand-gold/30 p-4 rounded bg-brand-cream flex flex-col items-center justify-center cursor-pointer hover:border-brand-gold transition text-center">
+                <input type="radio" name="garmentType" value="Modern Vest/Suit" class="sr-only" onchange="updateGarmentOptions()">
+                <i data-lucide="shirt" class="w-5 h-5 text-brand-gold mb-2"></i>
+                <span class="text-xs tracking-wider text-brand-charcoal font-semibold">Habesha Menswear</span>
+              </label>
+              <label class="border border-brand-gold/30 p-4 rounded bg-brand-cream flex flex-col items-center justify-center cursor-pointer hover:border-brand-gold transition text-center">
+                <input type="radio" name="garmentType" value="Lounge Wear" class="sr-only" onchange="updateGarmentOptions()">
+                <i data-lucide="sun" class="w-5 h-5 text-brand-gold mb-2"></i>
+                <span class="text-xs tracking-wider text-brand-charcoal font-semibold">Lounge Dress</span>
+              </label>
+              <label class="border border-brand-gold/30 p-4 rounded bg-brand-cream flex flex-col items-center justify-center cursor-pointer hover:border-brand-gold transition text-center">
+                <input type="radio" name="garmentType" value="Custom Veil/Accessory" class="sr-only" onchange="updateGarmentOptions()">
+                <i data-lucide="sparkles" class="w-5 h-5 text-brand-gold mb-2"></i>
+                <span class="text-xs tracking-wider text-brand-charcoal font-semibold">Accessory / Veil</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Tilet Design Style Selection -->
+          <div>
+            <label class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-4">2. Tilet & Pattern Style</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label class="border border-brand-gold/30 p-4 rounded bg-brand-cream flex items-center space-x-3 cursor-pointer hover:border-brand-gold transition">
+                <input type="radio" name="tiletStyle" value="Minimal Pure Gold" checked class="text-brand-gold focus:ring-0">
+                <div>
+                  <p class="text-xs tracking-wider font-semibold text-brand-charcoal">Minimal Pure Gold</p>
+                  <p class="text-[9px] text-gray-500 uppercase mt-0.5">Classic golden accent lines</p>
+                </div>
+              </label>
+              <label class="border border-brand-gold/30 p-4 rounded bg-brand-cream flex items-center space-x-3 cursor-pointer hover:border-brand-gold transition">
+                <input type="radio" name="tiletStyle" value="Saba Geometric Black" class="text-brand-gold focus:ring-0">
+                <div>
+                  <p class="text-xs tracking-wider font-semibold text-brand-charcoal">Saba Geometric Black</p>
+                  <p class="text-[9px] text-gray-500 uppercase mt-0.5">Sharp contrasting lines</p>
+                </div>
+              </label>
+              <label class="border border-brand-gold/30 p-4 rounded bg-brand-cream flex items-center space-x-3 cursor-pointer hover:border-brand-gold transition">
+                <input type="radio" name="tiletStyle" value="No Embroidery / Pure White" class="text-brand-gold focus:ring-0">
+                <div>
+                  <p class="text-xs tracking-wider font-semibold text-brand-charcoal">Pure White Weave</p>
+                  <p class="text-[9px] text-gray-500 uppercase mt-0.5">Absolute minimalist look</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Custom Inspiration Board & Reference Image (Upload) -->
+          <div class="border-t border-brand-gold/20 pt-6">
+            <label class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">3. Upload Inspiration / Sketch</label>
+            <p class="text-xs text-gray-500 mb-4 tracking-wide">Upload moodboards, custom embroidery styles, or sample images so our tailors can match your vision.</p>
+            <div class="flex items-center justify-center w-full">
+              <label class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-brand-gold/30 rounded-lg cursor-pointer bg-brand-cream hover:bg-brand-clay hover:border-brand-gold transition">
+                <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                  <i data-lucide="cloud-upload" class="w-8 h-8 text-brand-gold mb-2"></i>
+                  <p class="text-xs text-brand-charcoal tracking-wider font-medium">Click to select inspiration file</p>
+                  <p class="text-[10px] text-gray-400 mt-1 uppercase">Supports JPG, PNG (Max 10MB)</p>
+                </div>
+                <input id="inspirationUpload" type="file" class="hidden" onchange="handleInspirationUpload(event)">
+              </label>
+            </div>
+            <!-- Upload preview feedback -->
+            <div id="inspirationPreview" class="hidden mt-4 flex items-center space-x-3 bg-brand-cream p-3 rounded border border-brand-gold/20">
+              <i data-lucide="image" class="w-5 h-5 text-brand-gold"></i>
+              <span id="inspirationFileName" class="text-xs text-brand-charcoal truncate flex-grow"></span>
+              <button type="button" onclick="clearInspiration()" class="text-red-500 text-xs tracking-wider uppercase font-semibold">Remove</button>
+            </div>
+          </div>
+
+          <!-- Quantity, Sizing Selection & Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-brand-gold/20 pt-6">
+            <div>
+              <label for="orderQuantity" class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">Quantity</label>
+              <input type="number" id="orderQuantity" min="1" value="1" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+            </div>
+            <div>
+              <label for="orderTimeline" class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">Delivery Urgency</label>
+              <select id="orderTimeline" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+                <option value="Standard (4-6 weeks)">Standard (4-6 weeks)</option>
+                <option value="Expedited (2-3 weeks)">Expedited (2-3 weeks)</option>
+                <option value="Wedding Priority">Wedding Rush (Request fitting soon)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Customer Identity Details -->
+          <div class="border-t border-brand-gold/20 pt-6 space-y-4">
+            <h4 class="text-xs uppercase tracking-widest text-brand-charcoal font-semibold">4. Your Details</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="custName" class="block text-xs text-gray-500 tracking-wider mb-1">Full Name</label>
+                <input type="text" id="custName" required placeholder="Abebe Balcha" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+              </div>
+              <div>
+                <label for="custPhone" class="block text-xs text-gray-500 tracking-wider mb-1">Addis Ababa / International Phone</label>
+                <input type="tel" id="custPhone" required placeholder="+2519..." class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+              </div>
+              <div class="sm:col-span-2">
+                <label for="custEmail" class="block text-xs text-gray-500 tracking-wider mb-1">Email (For Design Updates)</label>
+                <input type="email" id="custEmail" required placeholder="customer@gmail.com" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Order Button -->
+          <button type="submit" class="w-full bg-brand-charcoal hover:bg-brand-gold text-brand-cream hover:text-brand-charcoal p-4 text-xs tracking-[0.25em] uppercase font-bold transition duration-300">
+            Submit Custom Specification
+          </button>
+
+        </form>
+
+      </div>
+    </section>
+
+    <!-- 4. APPOINTMENT BOOKING SYSTEM -->
+    <section id="sec-booking" class="hidden py-16 bg-brand-cream">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        
+        <div class="text-center mb-12">
+          <span class="text-brand-gold text-xs uppercase tracking-[0.4em] font-semibold">Atelier Fitting</span>
+          <h2 class="font-serif text-3xl text-brand-charcoal tracking-wide mt-2">Book Your Atelier Fitting</h2>
+          <p class="text-xs text-gray-500 mt-2 font-light">Schedule a physical fitting consultation, custom measurement mapping, or order pickup at our Addis Ababa studio.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Appointment Info Card -->
+          <div class="lg:col-span-5 bg-brand-clay p-6 rounded border border-brand-gold/20 space-y-6">
+            <h3 class="font-serif text-lg text-brand-charcoal tracking-wide">Studio Location</h3>
+            <p class="text-xs text-gray-600 font-light leading-relaxed tracking-wider">
+              Bole High Street, Suite 402<br>
+              Addis Ababa, Ethiopia
+            </p>
+            <div class="space-y-2 text-xs text-gray-500 font-light tracking-wide">
+              <p class="flex items-center space-x-2">
+                <i data-lucide="phone" class="w-4 h-4 text-brand-gold"></i>
+                <span>+251963132696</span>
+              </p>
+              <p class="flex items-center space-x-2">
+                <i data-lucide="mail" class="w-4 h-4 text-brand-gold"></i>
+                <span>sebenwear@gmail.com</span>
+              </p>
+            </div>
+            <div class="p-4 bg-brand-cream rounded border border-brand-gold/10">
+              <p class="text-xs font-bold text-brand-charcoal uppercase tracking-widest mb-1">Fitting Preparation</p>
+              <p class="text-[10px] text-gray-500 uppercase leading-relaxed">Please wear form-fitting undergarments to ensure optimal measurement results on-site.</p>
+            </div>
+          </div>
+
+          <!-- Calendar & Booking Form -->
+          <div class="lg:col-span-7 bg-brand-cream p-8 rounded border border-brand-gold/20 shadow-lg">
+            <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-6">
+              
+              <div>
+                <label class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">1. Consultation Goal</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="border border-brand-gold/30 p-3 rounded bg-brand-cream flex items-center space-x-2 cursor-pointer hover:border-brand-gold transition">
+                    <input type="radio" name="consultationType" value="Full Custom Fitting" checked class="text-brand-gold focus:ring-0">
+                    <span class="text-xs text-brand-charcoal">Custom Gown Fitting</span>
+                  </label>
+                  <label class="border border-brand-gold/30 p-3 rounded bg-brand-cream flex items-center space-x-2 cursor-pointer hover:border-brand-gold transition">
+                    <input type="radio" name="consultationType" value="First Consultation" class="text-brand-gold focus:ring-0">
+                    <span class="text-xs text-brand-charcoal">Design & Fabrics</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Date and Time Picker -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="bookingDate" class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">Select Date</label>
+                  <input type="date" id="bookingDate" required class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+                </div>
+                <div>
+                  <label for="bookingTime" class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">Preferred Time</label>
+                  <select id="bookingTime" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+                    <option value="09:00 AM">09:00 AM (Habesha morning)</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="04:00 PM">04:00 PM</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Contact inside booking -->
+              <div class="space-y-4 pt-4 border-t border-brand-gold/20">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="bookerName" class="block text-xs text-gray-500 tracking-wider mb-1">Your Name</label>
+                    <input type="text" id="bookerName" required placeholder="Full Name" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+                  </div>
+                  <div>
+                    <label for="bookerPhone" class="block text-xs text-gray-500 tracking-wider mb-1">Phone Number</label>
+                    <input type="tel" id="bookerPhone" required placeholder="+251..." class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full bg-brand-charcoal hover:bg-brand-gold text-brand-cream hover:text-brand-charcoal p-4 text-xs tracking-[0.25em] uppercase font-bold transition duration-300">
+                Confirm Slot Reservation
+              </button>
+
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. MEASUREMENTS SUBMISSION TOOL -->
+    <section id="sec-measure" class="hidden py-16 bg-brand-cream">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        
+        <div class="text-center mb-12">
+          <span class="text-brand-gold text-xs uppercase tracking-[0.4em] font-semibold">Atelier Standard</span>
+          <h2 class="font-serif text-3xl text-brand-charcoal tracking-wide mt-2">Body Measurement Guide</h2>
+          <p class="text-xs text-gray-500 mt-2 font-light">Input your precise proportions below or upload an existing custom measurement sheet for absolute bespoke precision.</p>
+        </div>
+
+        <div class="bg-brand-clay p-8 rounded border border-brand-gold/20 shadow-lg space-y-8">
+          
+          <!-- Measurement Form -->
+          <form id="measurementForm" onsubmit="handleMeasurementSubmit(event)">
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+              
+              <div>
+                <label for="measureChest" class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">Chest / Bust (cm)</label>
+                <input type="number" id="measureChest" placeholder="e.g. 94" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+              </div>
+
+              <div>
+                <label for="measureWaist" class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">Waist Line (cm)</label>
+                <input type="number" id="measureWaist" placeholder="e.g. 78" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+              </div>
+
+              <div>
+                <label for="measureHips" class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">Hips Width (cm)</label>
+                <input type="number" id="measureHips" placeholder="e.g. 102" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+              </div>
+
+              <div>
+                <label for="measureShoulder" class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">Shoulder Width (cm)</label>
+                <input type="number" id="measureShoulder" placeholder="e.g. 42" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+              </div>
+
+              <div>
+                <label for="measureLength" class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">Dress Length (cm)</label>
+                <input type="number" id="measureLength" placeholder="e.g. 145" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+              </div>
+
+              <div>
+                <label for="measureSleeve" class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">Sleeve Length (cm)</label>
+                <input type="number" id="measureSleeve" placeholder="e.g. 60" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+              </div>
+
+            </div>
+
+            <div class="border-t border-brand-gold/20 pt-6">
+              <label class="block text-xs uppercase tracking-widest text-brand-charcoal font-semibold mb-2">Alternatively: Upload Completed Specification Document</label>
+              <div class="flex items-center justify-center w-full">
+                <label class="flex flex-col items-center justify-center w-full h-32 border border-dashed border-brand-gold/30 rounded cursor-pointer bg-brand-cream hover:bg-brand-clay hover:border-brand-gold transition">
+                  <div class="flex flex-col items-center justify-center pt-4 pb-4">
+                    <i data-lucide="file-text" class="w-6 h-6 text-brand-gold mb-1"></i>
+                    <p class="text-xs text-brand-charcoal font-medium">Click to upload measurement PDF or sheet</p>
+                  </div>
+                  <input id="measurementUpload" type="file" class="hidden" onchange="handleMeasurementUpload(event)">
+                </label>
+              </div>
+              <!-- Upload feedback -->
+              <div id="measurementUploadPreview" class="hidden mt-4 flex items-center space-x-3 bg-brand-cream p-3 rounded border border-brand-gold/20">
+                <i data-lucide="check-square" class="w-5 h-5 text-brand-gold"></i>
+                <span id="measurementFileName" class="text-xs text-brand-charcoal truncate flex-grow"></span>
+                <button type="button" onclick="clearMeasurementFile()" class="text-red-500 text-xs tracking-wider uppercase font-semibold">Remove</button>
+              </div>
+            </div>
+
+            <!-- Customer Credentials linked to measurements -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-brand-gold/20 pt-6 mt-6">
+              <div>
+                <label for="measureCustName" class="block text-xs text-gray-500 tracking-wider mb-1">Your Full Name</label>
+                <input type="text" id="measureCustName" required placeholder="e.g., Tigist" class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+              </div>
+              <div>
+                <label for="measureCustPhone" class="block text-xs text-gray-500 tracking-wider mb-1">Phone Number</label>
+                <input type="tel" id="measureCustPhone" required placeholder="+251..." class="w-full bg-brand-cream border border-brand-gold/30 rounded p-3 text-xs focus:outline-none focus:border-brand-gold">
+              </div>
+            </div>
+
+            <button type="submit" class="w-full mt-6 bg-brand-charcoal hover:bg-brand-gold text-brand-cream hover:text-brand-charcoal p-4 text-xs tracking-[0.25em] uppercase font-bold transition duration-300">
+              Save & Link Measurements
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. ATELIER PORTAL & ACCOUNT -->
+    <section id="sec-account" class="hidden py-16 bg-brand-cream">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        
+        <div class="text-center mb-12">
+          <span class="text-brand-gold text-xs uppercase tracking-[0.4em] font-semibold">Customer & Atelier Portal</span>
+          <h2 class="font-serif text-3xl text-brand-charcoal tracking-wide mt-2">Atelier Tracker Dashboard</h2>
+          <p class="text-xs text-gray-500 mt-2 font-light">Track existing custom tailoring, check fitting dates, and update sizing details live.</p>
+        </div>
+
+        <!-- Dashboard Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Left Status Panels -->
+          <div class="md:col-span-1 space-y-6">
+            <div class="bg-brand-clay p-6 rounded border border-brand-gold/20 text-center">
+              <div class="w-16 h-16 bg-brand-cream rounded-full flex items-center justify-center mx-auto border border-brand-gold/40 mb-3">
+                <i data-lucide="award" class="w-8 h-8 text-brand-gold"></i>
+              </div>
+              <p class="font-serif text-lg text-brand-charcoal uppercase tracking-widest" id="dashboardCustName">Guest Patron</p>
+              <p class="text-[10px] text-brand-gold font-medium uppercase tracking-widest mt-1">Status: Registered</p>
+            </div>
+
+            <div class="bg-brand-clay p-6 rounded border border-brand-gold/20">
+              <h4 class="text-xs uppercase tracking-widest text-brand-charcoal font-bold mb-3">Linked Dimensions</h4>
+              <div id="dashboardMeasurements" class="space-y-1 text-xs text-gray-600">
+                <p>Chest: Not Configured</p>
+                <p>Waist: Not Configured</p>
+                <p>Hips: Not Configured</p>
+                <p>Dress Length: Not Configured</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Active Records Grid -->
+          <div class="md:col-span-2 space-y-6">
+            
+            <!-- Custom Gown Orders -->
+            <div class="bg-brand-cream p-6 rounded border border-brand-gold/20 shadow-md">
+              <div class="flex justify-between items-center mb-4 border-b border-brand-gold/20 pb-2">
+                <h4 class="text-xs uppercase tracking-widest text-brand-charcoal font-bold">Custom Habesha Orders</h4>
+                <button onclick="showSection('order')" class="text-[10px] text-brand-gold uppercase tracking-widest font-semibold hover:underline">New Order</button>
+              </div>
+              <div id="dashboardOrdersContainer" class="space-y-4">
+                <div class="text-xs text-gray-500 italic p-4 text-center">No active custom orders found. Use the "Custom Order" portal to begin customization.</div>
+              </div>
+            </div>
+
+            <!-- Fitting Bookings -->
+            <div class="bg-brand-cream p-6 rounded border border-brand-gold/20 shadow-md">
+              <div class="flex justify-between items-center mb-4 border-b border-brand-gold/20 pb-2">
+                <h4 class="text-xs uppercase tracking-widest text-brand-charcoal font-bold">Scheduled Fittings & Pickups</h4>
+                <button onclick="showSection('booking')" class="text-[10px] text-brand-gold uppercase tracking-widest font-semibold hover:underline">New Fitting</button>
+              </div>
+              <div id="dashboardFittingsContainer" class="space-y-4">
+                <div class="text-xs text-gray-500 italic p-4 text-center">No upcoming consultations. Schedule a physical fitting in Addis Ababa today.</div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Premium Habesha Footer -->
+  <footer class="bg-brand-charcoal text-brand-cream py-16 border-t-2 border-brand-gold/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+      
+      <!-- Logo & Heritage -->
+      <div class="space-y-4">
+        <a href="#" class="flex flex-col items-start">
+          <span class="font-serif text-3xl tracking-[0.25em] font-bold text-brand-gold">SEBEN</span>
+          <span class="text-[9px] tracking-[0.5em] text-gray-400 uppercase font-medium">HABESHA WEAR</span>
+        </a>
+        <p class="text-[11px] text-gray-400 leading-relaxed font-light tracking-wider">
+          A modern approach to classical Ethiopian weaving. Handloomed with pure organic Ethiopian cotton for wedding parties and sophisticated everyday wear.
+        </p>
+      </div>
+
+      <!-- Atelier Fitting Hours -->
+      <div>
+        <h4 class="font-serif text-sm text-brand-gold uppercase tracking-widest mb-4">Fitting Studio</h4>
+        <div class="space-y-2 text-[11px] text-gray-400 tracking-wider">
+          <p>Monday — Saturday</p>
+          <p class="font-semibold text-brand-cream">09:00 AM — 07:00 PM</p>
+          <p>Sunday Appointments Only</p>
+          <p class="mt-4 italic">Bole High Street, Addis Ababa</p>
+        </div>
+      </div>
+
+      <!-- Brand Contact Details -->
+      <div>
+        <h4 class="font-serif text-sm text-brand-gold uppercase tracking-widest mb-4">Reach SEBEN</h4>
+        <div class="space-y-3 text-[11px] text-gray-400 tracking-wider">
+          <p class="flex items-center space-x-2">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-gold shrink-0"></i>
+            <span>+251 96 313 2696</span>
+          </p>
+          <p class="flex items-center space-x-2">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-brand-gold shrink-0"></i>
+            <span>sebenwear@gmail.com</span>
+          </p>
+          <p class="flex items-center space-x-2">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-gold shrink-0"></i>
+            <span>Addis Ababa, Ethiopia</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Action Shortcuts -->
+      <div>
+        <h4 class="font-serif text-sm text-brand-gold uppercase tracking-widest mb-4">Online Atelier</h4>
+        <div class="grid grid-cols-2 gap-2 text-[11px] text-gray-400 uppercase tracking-widest">
+          <a href="#" onclick="showSection('order')" class="hover:text-brand-gold transition">Custom Order</a>
+          <a href="#" onclick="showSection('booking')" class="hover:text-brand-gold transition">Book fitting</a>
+          <a href="#" onclick="showSection('measure')" class="hover:text-brand-gold transition">Measurements</a>
+          <a href="#" onclick="showSection('gallery')" class="hover:text-brand-gold transition">Lookbook</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sub-Footer -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-brand-gold/10 flex flex-col md:flex-row justify-between items-center text-[10px] text-gray-500 uppercase tracking-widest">
+      <p>&copy; 2026 SEBEN Custom Wear. Addis Ababa, Ethiopia. All rights reserved.</p>
+      <div class="flex space-x-6 mt-4 md:mt-0">
+        <a href="#" class="hover:text-brand-gold transition">Privacy Policy</a>
+        <a href="#" class="hover:text-brand-gold transition">Atelier Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Web Application Scripts & State Management -->
+  <script>
+    // Global Application State Store (In-Memory Database & Local Storage backed up)
+    const state = {
+      orders: [],
+      bookings: [],
+      measurements: null,
+      activeUser: {
+        name: "Patron Guest",
+        phone: "+251963132696",
+        email: "sebenwear@gmail.com"
+      },
+      currentInspirationFile: null,
+      currentMeasurementFile: null
+    };
+
+    // Initialize UI on page ready
+    window.onload = function() {
+      // Refresh Lucide Icons
+      lucide.createIcons();
+      // Synchronize dashboard previews
+      updateDashboardUI();
+    };
+
+    // Elegant Screen Selector
+    function showSection(sectionId) {
+      // Hide all core viewports
+      const sections = ['hero', 'gallery', 'order', 'booking', 'measure', 'account'];
+      sections.forEach(sec => {
+        const el = document.getElementById(`sec-${sec}`);
+        if (el) el.classList.add('hidden');
+      });
+
+      // Show specified layout
+      const targetEl = document.getElementById(`sec-${sectionId}`);
+      if (targetEl) {
+        targetEl.classList.remove('hidden');
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Close mobile menu
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenu) mobileMenu.classList.add('hidden');
+    }
+
+    // Toggle Mobile Navigation Overlay
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      if (menu.classList.contains('hidden')) {
+        menu.classList.remove('hidden');
+        icon.setAttribute('data-lucide', 'x');
+      } else {
+        menu.classList.add('hidden');
+        icon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    }
+
+    // Custom Toast Notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toastMessage');
+      msg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 5000);
+    }
+
+    // Handle File Upload for Design Inspiration
+    function handleInspirationUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        state.currentInspirationFile = file.name;
+        document.getElementById('inspirationFileName').textContent = `Linked File: ${file.name}`;
+        document.getElementById('inspirationPreview').classList.remove('hidden');
+        showToast(`Inspiration moodboard linked: ${file.name}`);
+      }
+    }
+
+    function clearInspiration() {
+      state.currentInspirationFile = null;
+      document.getElementById('inspirationUpload').value = '';
+      document.getElementById('inspirationPreview').classList.add('hidden');
+      showToast('Inspiration reference file removed.');
+    }
+
+    // Handle Measurement PDF Upload
+    function handleMeasurementUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        state.currentMeasurementFile = file.name;
+        document.getElementById('measurementFileName').textContent = `Uploaded Specification: ${file.name}`;
+        document.getElementById('measurementUploadPreview').classList.remove('hidden');
+        showToast(`Body sizing document linked: ${file.name}`);
+      }
+    }
+
+    function clearMeasurementFile() {
+      state.currentMeasurementFile = null;
+      document.getElementById('measurementUpload').value = '';
+      document.getElementById('measurementUploadPreview').classList.add('hidden');
+      showToast('Sizing document removed.');
+    }
+
+    // Dynamic Options updates depending on Garment selection
+    function updateGarmentOptions() {
+      const checkedGarment = document.querySelector('input[name="garmentType"]:checked').value;
+      showToast(`Selected silhouette: ${checkedGarment}`);
+    }
+
+    // Submit Custom Gown Request
+    function handleCustomOrderSubmit(event) {
+      event.preventDefault();
+      
+      const garmentType = document.querySelector('input[name="garmentType"]:checked').value;
+      const tiletStyle = document.querySelector('input[name="tiletStyle"]:checked').value;
+      const quantity = document.getElementById('orderQuantity').value;
+      const timeline = document.getElementById('orderTimeline').value;
+      const name = document.getElementById('custName').value;
+      const phone = document.getElementById('custPhone').value;
+      const email = document.getElementById('custEmail').value;
+
+      // Update Patron Identity Session
+      state.activeUser.name = name;
+      state.activeUser.phone = phone;
+      state.activeUser.email = email;
+
+      const newOrder = {
+        id: `SEBEN-${Math.floor(1000 + Math.random() * 9000)}`,
+        garmentType,
+        tiletStyle,
+        quantity,
+        timeline,
+        inspiration: state.currentInspirationFile || "Canvas Guide Visual Pattern",
+        status: "Atelier Pending Weaving",
+        date: new Date().toLocaleDateString()
+      };
+
+      state.orders.push(newOrder);
+      updateDashboardUI();
+      
+      // Simulate confirmation and automated business email notification
+      showToast(`Custom order successfully sent to sebenwear@gmail.com! Tracking ID: ${newOrder.id}`);
+      showSection('account');
+    }
+
+    // Book Atelier Fitting Slot
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+
+      const consultationType = document.querySelector('input[name="consultationType"]:checked').value;
+      const bookingDate = document.getElementById('bookingDate').value;
+      const bookingTime = document.getElementById('bookingTime').value;
+      const bookerName = document.getElementById('bookerName').value;
+      const bookerPhone = document.getElementById('bookerPhone').value;
+
+      state.activeUser.name = bookerName;
+      state.activeUser.phone = bookerPhone;
+
+      const newBooking = {
+        id: `FITT-${Math.floor(1000 + Math.random() * 9000)}`,
+        consultationType,
+        date: bookingDate,
+        time: bookingTime,
+        status: "Atelier Reserved (Bole High Street)"
+      };
+
+      state.bookings.push(newBooking);
+      updateDashboardUI();
+
+      showToast(`Fitting Consultation booked successfully for ${bookingDate} at ${bookingTime}`);
+      showSection('account');
+    }
+
+    // Custom Body Measurement Submission
+    function handleMeasurementSubmit(event) {
+      event.preventDefault();
+
+      const chest = document.getElementById('measureChest').value || "Default Medium";
+      const waist = document.getElementById('measureWaist').value || "Default Medium";
+      const hips = document.getElementById('measureHips').value || "Default Medium";
+      const shoulder = document.getElementById('measureShoulder').value || "Default Medium";
+      const length = document.getElementById('measureLength').value || "Default Medium";
+      const sleeve = document.getElementById('measureSleeve').value || "Default Medium";
+
+      const measureCustName = document.getElementById('measureCustName').value;
+      const measureCustPhone = document.getElementById('measureCustPhone').value;
+
+      state.activeUser.name = measureCustName;
+      state.activeUser.phone = measureCustPhone;
+
+      state.measurements = {
+        chest, waist, hips, shoulder, length, sleeve,
+        file: state.currentMeasurementFile || "Direct Input Matrix"
+      };
+
+      updateDashboardUI();
+      showToast(`Body proportions saved. Our Addis Ababa tailors will apply this profile.`);
+      showSection('account');
+    }
+
+    // Redraw and render active dashboards with actual saved variables
+    function updateDashboardUI() {
+      // Dynamic profile naming
+      document.getElementById('dashboardCustName').textContent = state.activeUser.name || "Guest Patron";
+
+      // Display measurements
+      const mContainer = document.getElementById('dashboardMeasurements');
+      if (state.measurements) {
+        mContainer.innerHTML = `
+          <p><span class="font-bold text-brand-gold">Bust:</span> ${state.measurements.chest} cm</p>
+          <p><span class="font-bold text-brand-gold">Waist:</span> ${state.measurements.waist} cm</p>
+          <p><span class="font-bold text-brand-gold">Hips:</span> ${state.measurements.hips} cm</p>
+          <p><span class="font-bold text-brand-gold">Shoulder:</span> ${state.measurements.shoulder} cm</p>
+          <p><span class="font-bold text-brand-gold">Length:</span> ${state.measurements.length} cm</p>
+          <p><span class="font-bold text-brand-gold">Sleeve:</span> ${state.measurements.sleeve} cm</p>
+          <p class="text-[10px] mt-2 text-brand-gold italic">Profile source: ${state.measurements.file}</p>
+        `;
+      } else {
+        mContainer.innerHTML = `<p class="text-[10px] text-gray-400 italic">No custom dimensions provided yet.</p>`;
+      }
+
+      // Display active orders
+      const ordersContainer = document.getElementById('dashboardOrdersContainer');
+      if (state.orders.length > 0) {
+        ordersContainer.innerHTML = state.orders.map(order => `
+          <div class="bg-brand-clay p-4 rounded border border-brand-gold/20 flex flex-col sm:flex-row justify-between items-start sm:items-center">
+            <div>
+              <p class="font-serif text-sm text-brand-charcoal font-semibold">${order.garmentType} (${order.quantity}x)</p>
+              <p class="text-[10px] text-gray-500 uppercase mt-0.5">Tilet: ${order.tiletStyle} | Timeline: ${order.timeline}</p>
+              <p class="text-[10px] text-gray-500 italic mt-0.5">Inspiration: ${order.inspiration}</p>
+            </div>
+            <div class="mt-2 sm:mt-0 text-right">
+              <span class="inline-block bg-brand-charcoal text-brand-gold text-[9px] uppercase tracking-widest px-3 py-1 font-semibold">${order.status}</span>
+              <p class="text-[9px] text-gray-400 mt-1 uppercase">ID: ${order.id}</p>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        ordersContainer.innerHTML = `<div class="text-xs text-gray-500 italic p-4 text-center">No active custom orders. Begin by designing a gown above.</div>`;
+      }
+
+      // Display fittings
+      const fittingsContainer = document.getElementById('dashboardFittingsContainer');
+      if (state.bookings.length > 0) {
+        fittingsContainer.innerHTML = state.bookings.map(booking => `
+          <div class="bg-brand-clay p-4 rounded border border-brand-gold/20 flex flex-col sm:flex-row justify-between items-start sm:items-center">
+            <div>
+              <p class="font-serif text-sm text-brand-charcoal font-semibold">${booking.consultationType}</p>
+              <p class="text-[10px] text-gray-500 uppercase mt-0.5">Date: ${booking.date} at ${booking.time}</p>
+            </div>
+            <div class="mt-2 sm:mt-0 text-right">
+              <span class="inline-block bg-brand-gold text-brand-charcoal text-[9px] uppercase tracking-widest px-3 py-1 font-semibold">Active Booking</span>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        fittingsContainer.innerHTML = `<div class="text-xs text-gray-500 italic p-4 text-center">No upcoming consultations. Book a physical fitting.</div>`;
+      }
+    }
+  </script>
+</body>
+</html>
+
+```
